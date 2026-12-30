@@ -1,0 +1,29 @@
+$ npm run build    (route table)
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/auth/[...nextauth]
+├ ƒ /api/bookings
+├ ƒ /api/health
+├ ƒ /api/resources
+├ ƒ /api/staff/bookings
+├ ƒ /api/staff/bookings/[id]/status
+├ ƒ /dashboard
+├ ○ /forbidden
+├ ƒ /login
+├ ƒ /resources
+├   /resources/[id]
+│ ├ ● /resources/7
+│ ├ ● /resources/8
+│ ├ ● /resources/9
+│ └ ● [+6 more paths]
+└ ƒ /staff
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

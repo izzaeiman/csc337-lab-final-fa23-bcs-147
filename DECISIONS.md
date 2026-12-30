@@ -35,6 +35,8 @@ Components are Server Components by default, including the layout, navigation ba
 
 **The access token is not in the session.** `useSession()` gives the browser the name, id and role. The token stays in NextAuth's encrypted, http-only cookie.
 
+**ISR has no visitor.** Next.js builds an ISR page in the background for everybody, not for one request, so there is no request id to log. Those API calls are logged with the fixed id `isr` (`build` during `next build`). Every request that a person sends still gets its own id.
+
 **Two role checks.** The middleware redirects early. `/staff` and `/api/staff/*` check the role again before they read any data, and the API checks it a third time.
 
 **`cacheComponents` is off.** The Next.js 16 starter turns it on. With it, `revalidate` and `dynamic` are not available and one page can mix static and dynamic parts, so a page would not have one strategy to choose and justify.

@@ -31,7 +31,8 @@ Test users: `student1` / `pass1234` and `staff1` / `pass1234`.
 | **Q4** Health check | `src/app/api/health/route.ts` |
 | Logging with correlation id | `src/lib/logger.ts`, `src/lib/correlation.ts`, `src/proxy.ts`, `src/lib/route-handler.ts` |
 | Log output | [`evidence/logs.txt`](evidence/logs.txt) |
-| Screenshots of the live site | [`evidence/screenshots`](evidence/screenshots) |
+| Build output with each page's strategy | [`evidence/build.txt`](evidence/build.txt) |
+| Screenshots (01 to 09 and 12 from the live site, 10 and 11 from a local run) | [`evidence/screenshots`](evidence/screenshots) |
 
 Extra tests: rollback, loading and error states (`tests/unit/dashboard.test.tsx`), and 401, 403, 200 and 503 answers of the Route Handlers (`tests/unit/route-handlers.test.ts`).
 
