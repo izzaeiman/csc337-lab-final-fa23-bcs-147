@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Colours come from the two stains every clinic keeps on the shelf: gentian violet and iodine. */
+@theme {
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+
+  --color-ink: #231c35;
+  --color-muted: #5d566f;
+  --color-line: #d5d0e1;
+  --color-ward: #f4f3f8;
+  --color-violet: #4b2e83;
+  --color-violet-deep: #38215f;
+  --color-violet-tint: #e9e3f5;
+  --color-iodine: #864700;
+  --color-iodine-tint: #fdeccf;
+  --color-scrub: #14614a;
+  --color-scrub-tint: #dcf0e7;
+  --color-alarm: #a11d2b;
+  --color-alarm-tint: #fbe6e7;
+}
+
+@layer base {
+  body {
+    @apply bg-ward text-ink;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold tracking-tight text-balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-violet);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm border border-violet bg-violet px-5 py-2 font-semibold text-white;
+  }
+  .button:hover {
+    @apply bg-violet-deep;
+  }
+  .button:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+  .button-plain {
+    @apply bg-white text-violet;
+  }
+  .button-plain:hover {
+    @apply bg-violet-tint;
+  }
+  .field {
+    @apply block min-h-11 w-full rounded-sm border border-muted bg-white px-3 py-2;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-2 border-alarm;
+  }
+  .link {
+    @apply font-semibold text-violet underline underline-offset-4;
+  }
+  .link:hover {
+    @apply decoration-2;
+  }
+
+  /* The appointment slip: a time stub, a perforated line, then the details. */
+  .slip {
+    @apply grid grid-cols-[6.5rem_1fr] bg-white;
+    filter: drop-shadow(0 0 0.5px var(--color-muted));
+    mask:
+      radial-gradient(circle 7px at 6.5rem 0, transparent 98%, black) top / 100% 51% no-repeat,
+      radial-gradient(circle 7px at 6.5rem 100%, transparent 98%, black) bottom / 100% 51% no-repeat;
+  }
+  .slip-stub {
+    @apply border-r-2 border-dashed border-line px-4 py-4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
