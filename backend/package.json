@@ -1,0 +1,21 @@
+{
+  "name": "cui-clinic-booking",
+  "version": "1.1.0",
+  "description": "CUI Campus Resource Booking Service — Variant 3 (Clinic Slot / Appointment / slot:taken). CSC337 Advanced Web Technologies Lab Mid-Term.",
+  "main": "server/index.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --watch --experimental-sqlite --disable-warning=ExperimentalWarning server/index.js",
+    "reset": "node -e \"require('fs').rmSync('data',{recursive:true,force:true})\"",
+    "test": "node --experimental-sqlite --disable-warning=ExperimentalWarning --test tests/api.test.js tests/v1.test.js"
+  },
+  "author": "Izza Eiman (FA23-BCS-147)",
+  "license": "MIT",
+  "dependencies": {
+    "@vercel/blob": "^3.0.1"
+  }
+}
