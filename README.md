@@ -5,9 +5,9 @@ Variant: last digit 7, 7 mod 4 = **3**. Resource A is a clinic slot, booking B i
 
 | | |
 |---|---|
-| Live site | LIVE_URL |
-| Health check | LIVE_URL/api/health |
-| Booking API (extended midterm) | API_URL/api/v1/resources |
+| Live site | https://campus-clinic-fa23-bcs-147.vercel.app |
+| Health check | https://campus-clinic-fa23-bcs-147.vercel.app/api/health |
+| Booking API (extended midterm) | https://campus-clinic-api-fa23-bcs-147.vercel.app/api/v1/resources |
 
 Test users: `student1` / `pass1234` and `staff1` / `pass1234`.
 
